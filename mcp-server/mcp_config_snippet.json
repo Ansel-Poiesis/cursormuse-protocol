@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "cursormuse": {
+      "command": "node",
+      "args": [
+        "<path-to-cursormuse-protocol>/mcp-server/src/server.mjs"
+      ],
+      "env": {
+        "CURSORMUSE_LOCAL_URL": "http://127.0.0.1:17890",
+        "CURSORMUSE_GATEWAY_URL": "https://pay-muse.keeppoiesis.com",
+        "CURSORMUSE_SUBMIT_TOKEN": ""
+      }
+    }
+  }
+}

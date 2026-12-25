@@ -1,0 +1,27 @@
+{
+  "name": "@cursormuse/open-protocol",
+  "version": "0.1.1",
+  "description": "CursorMuse Open Protocol v0.1.1 — Package Standard v1, JSON Schema, OpenAPI 3.1, Local HTTP Control API, Creator CLI, and Stdio MCP Server (MIT)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "cursormuse-pkg": "./cli/cursormuse-pkg.mjs",
+    "cursormuse-mcp": "./mcp-server/src/server.mjs"
+  },
+  "scripts": {
+    "test": "node test_protocol.mjs && node mcp-server/test_mcp.mjs"
+  },
+  "keywords": [
+    "cursormuse",
+    "desktop-pet",
+    "cursor-theme",
+    "mcp",
+    "model-context-protocol",
+    "plugin-standard",
+    "open-protocol"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "CursorMuse Contributors"
+}

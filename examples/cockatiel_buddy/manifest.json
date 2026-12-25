@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "cockatiel_buddy",
+  "type": "pet",
+  "name": "玄凤鹦鹉小葵",
+  "subtitle": "工坊标准插件示例 (MIT)",
+  "version": "1.0.0",
+  "author": "CursorMuse 生态工坊 / vscode-pets (MIT)",
+  "license": "MIT",
+  "tier": "free",
+  "priceCny": "0",
+  "sku": "",
+  "description": "基于 CursorMuse Package Standard v1 构建的标准桌宠插件，支持热加载零重编接入。",
+  "renderKind": "webp",
+  "pixelArt": true,
+  "thumb": "gray_idle_8fps.gif",
+  "preview": "gray_idle_8fps.gif",
+  "clips": {
+    "idle": "gray_idle_8fps.gif",
+    "work": "gray_walk_8fps.gif",
+    "eat": "gray_with_ball_8fps.gif",
+    "token": "gray_with_ball_8fps.gif",
+    "wave": "gray_swipe_8fps.gif",
+    "happy": "gray_run_8fps.gif",
+    "tsundere": "gray_swipe_8fps.gif",
+    "dance": "gray_run_8fps.gif",
+    "whale_form": "gray_with_ball_8fps.gif",
+    "think": "gray_idle_8fps.gif",
+    "sleep": "gray_idle_8fps.gif",
+    "drag": "gray_run_8fps.gif"
+  },
+  "actionLabels": {
+    "feed": "喂小米粒 (+10)",
+    "pet": "挠挠冠羽",
+    "work": "桌面踱步",
+    "dance": "扑棱小翅",
+    "whale_form": "叼球玩耍",
+    "sleep": "蓬毛打盹",
+    "idle": "停歇待机"
+  },
+  "quotes": {
+    "greet": ["啾啾! 玄凤鹦鹉小葵报到!", "标准插件热加载成功，随时陪你!"],
+    "click": ["啾~ 冠羽竖起来啦!", "挠头好舒服!", "叼来一颗小彩球!"],
+    "eat": ["嘎嘣脆小米粒 +10 Token!"],
+    "work": ["迈着小碎步巡逻桌面中~"],
+    "dance": ["开心拍翅膀啾啾啾!"],
+    "sleep": ["把头埋进翅膀里打个盹 Zzz..."]
+  }
+}

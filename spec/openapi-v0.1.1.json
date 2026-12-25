@@ -1,0 +1,118 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CursorMuse Open Aggregator & Creator Ecosystem API",
+    "version": "0.1.1",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "description": "Open protocol specification for browsing published CursorMuse plugins, submitting creator or AI Agent packages, checking client releases, and querying creator 70/30 revenue statistics."
+  },
+  "servers": [
+    {
+      "url": "https://pay-muse.keeppoiesis.com",
+      "description": "Official CursorMuse Public Gateway"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Gateway health & protocol version check",
+        "responses": {
+          "200": { "description": "Healthy response with version" }
+        }
+      }
+    },
+    "/api/v1/latest": {
+      "get": {
+        "summary": "Check latest desktop release version & release notes",
+        "responses": {
+          "200": { "description": "Latest version metadata" }
+        }
+      }
+    },
+    "/api/v1/catalog": {
+      "get": {
+        "summary": "List published open marketplace plugins",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "schema": { "type": "string", "enum": ["pet", "follower", "cursor", "preset"] }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Published plugin catalog items" }
+        }
+      }
+    },
+    "/api/v1/catalog/{id}": {
+      "get": {
+        "summary": "Fetch full manifest & metadata for a published plugin",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Plugin detail with manifest" },
+          "404": { "description": "Listing not found" }
+        }
+      }
+    },
+    "/api/v1/submissions": {
+      "post": {
+        "summary": "Submit a Package Standard v1 plugin for review (Human / CLI / MCP Agent)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["manifest"],
+                "properties": {
+                  "manifest": { "type": "object" },
+                  "downloadUrl": { "type": "string", "format": "uri" },
+                  "previewUrl": { "type": "string", "format": "uri" },
+                  "submittedBy": { "type": "string" },
+                  "submitChannel": { "type": "string", "enum": ["api", "mcp-agent", "cli"] }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Queued for review" },
+          "400": { "description": "Manifest validation error" }
+        }
+      }
+    },
+    "/api/v1/submissions/{id}": {
+      "get": {
+        "summary": "Check review status for a submitted plugin",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Submission status (pending_review | published | rejected)" },
+          "404": { "description": "Submission not found" }
+        }
+      }
+    },
+    "/api/v1/creator/stats": {
+      "get": {
+        "summary": "Query creator 70/30 revenue share statistics",
+        "parameters": [
+          { "name": "creator", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Creator accrued revenue & split records" }
+        }
+      }
+    }
+  }
+}
